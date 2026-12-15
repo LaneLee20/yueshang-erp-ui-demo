@@ -1,24 +1,24 @@
-/* 悦尚 ERP 组件库 · 主题覆盖（由主题定制台 / apply-to-erp.py 生成，勿手改） */
-/* 用法：在 yueshang-ui.css 之后引入本文件；改完点「一键替换 ERP」即可全站生效。 */
+/* 主题覆盖（由主题定制台生成，勿手改）
+   主题：默认·苹果蓝    生成时间：2026-12-15 10:33:41 */
 :root{
   --acc: #0a84ff;
-  --acc-deep: #0064d6;
-  --acc-soft: #e9f3ff;
+  --acc-deep: #0867c7;
+  --acc-soft: #e7f3ff;
   --bg: #f5f6f8;
   --bg-2: #eef0f4;
   --card: #ffffff;
   --line: #e7eaf0;
   --line-soft: #f0f2f6;
-  --txt: #1d2129;
-  --txt2: #6b7484;
-  --txt3: #9aa3b2;
+  --txt: #000000;
+  --txt2: #677389;
+  --txt3: #9199a6;
   --row-hl: #fff8e1;
   --row-sel: #f2f6fd;
   --row-sel-hover: #e6eefb;
   --green: #30d158;
   --green-soft: #e7f8ee;
-  --red: #ff453a;
-  --red-soft: #ffecea;
+  --red: #ff473d;
+  --red-soft: #ffe9e8;
   --orange: #ff9f0a;
   --orange-soft: #fff3e0;
   --purple: #5e5ce6;
@@ -27,10 +27,10 @@
   --amber-line: #ffd88a;
   --gray: #8a94a6;
   --gray-bg: #f0f2f6;
-  --r-lg: 18px;
-  --r-md: 13px;
-  --ys-btn-h: 32px;
-  --ys-btn-r: 9px;
+  --r-lg: 26px;
+  --r-md: 12px;
+  --ys-btn-h: 30px;
+  --ys-btn-r: 11px;
   --ys-tool-h: 30px;
   --font: -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
 }
