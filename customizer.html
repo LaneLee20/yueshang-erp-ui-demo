@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>悦尚 ERP 组件库 · 主题定制台</title>
+<link rel="stylesheet" href="./yueshang-ui.css">
+<link rel="stylesheet" href="./yueshang-theme.css">
+<style id="czTheme"></style>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:var(--font);color:var(--txt);font-size:14px;-webkit-font-smoothing:antialiased}
+  .cz-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:12px 24px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .cz-brand{display:flex;align-items:center;gap:10px}
+  .cz-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--purple));color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+  .cz-brand b{display:block;font-size:15px;letter-spacing:-.2px}
+  .cz-brand small{display:block;font-size:11.5px;color:var(--txt3);margin-top:1px}
+  .cz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cz-status{max-width:1500px;margin:12px auto 0;padding:0 24px;font-size:12px;color:var(--txt2)}
+  .cz-status span{display:inline-block;padding:6px 12px;border-radius:10px;background:var(--bg-2)}
+  .cz-status span.ok{background:var(--green-soft);color:#1f7a3e}
+  .cz-status span.warn{background:var(--amber-soft);color:var(--amber)}
+  .cz-wrap{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:18px;padding:14px 24px 60px;max-width:1500px;margin:0 auto}
+  @media(max-width:1040px){.cz-wrap{grid-template-columns:1fr}.cz-right{position:static;max-height:none}}
+  .cz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+  .cz-card h2{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .cz-card h2 .n{width:20px;height:20px;border-radius:6px;background:var(--acc);color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+  .cz-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  .cz-lbl{font-size:12px;color:var(--txt3);margin:8px 0 2px;font-weight:600}
+  .cz-right{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px 18px}
+  .cz-right h2{font-size:14px;margin:0 0 4px}
+  .cz-right .tip{font-size:11.5px;color:var(--txt3);margin:0 0 12px;line-height:1.6}
+  .cz-group{border-top:1px solid var(--line-soft);padding:10px 0 4px}
+  .cz-group h3{font-size:12px;margin:0 0 6px;color:var(--txt2);letter-spacing:.2px}
+  .cz-item{display:flex;align-items:center;gap:8px;margin:5px 0}
+  .cz-item label{flex:1;font-size:12.5px;color:var(--txt2)}
+  .cz-item input[type=color]{width:34px;height:26px;border:1px solid var(--line);border-radius:7px;padding:1px;background:none;cursor:pointer}
+  .cz-item input[type=text]{width:88px;font-size:11.5px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;
+    font-family:ui-monospace,Menlo,monospace;color:var(--txt);outline:none}
+  .cz-item input[type=text]:focus{border-color:var(--acc)}
+  .cz-item input[type=range]{width:112px;accent-color:var(--acc)}
+  .cz-item .val{width:42px;text-align:right;font-size:11.5px;color:var(--txt3);font-family:ui-monospace,Menlo,monospace}
+  .cz-item select{font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--txt);max-width:160px}
+  .cz-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+  .cz-preset{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-size:12px;cursor:pointer;color:var(--txt)}
+  .cz-preset i{width:11px;height:11px;border-radius:50%;display:block}
+  .cz-preset.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:700}
+  .cz-mini{height:150px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cz-mini table{width:100%;border-collapse:collapse}
+  .cz-mini th,.cz-mini td{padding:7px 10px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line-soft)}
+  .cz-mini th{background:var(--bg-2);color:var(--txt2);font-weight:700;font-size:12px}
+  .cz-mini tr:hover td{background:var(--row-hl)}
+  .cz-code{background:#1f2430;color:#e6edf6;padding:10px 12px;border-radius:10px;font-size:11.5px;line-height:1.7;
+    overflow:auto;font-family:ui-monospace,Menlo,monospace;margin:10px 0 0;white-space:pre}
+  .cz-sidebox{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  .cz-sidebox .ys-side{height:240px;width:196px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<header class="cz-top">
+  <div class="cz-brand">
+    <span class="cz-logo">悦</span>
+    <div>
+      <b>悦尚 ERP 组件库 · 主题定制台</b>
+      <small>改颜色 / 圆角 / 按钮尺寸 / 字体 → 右边实时预览 → 一键替换 ERP</small>
+    </div>
+  </div>
+  <div class="cz-actions">
+    <a class="m-btn plain" href="demo/index.html">组件演示 →</a>
+    <button class="m-btn ghost" id="btnReset">恢复默认</button>
+    <button class="m-btn ghost" id="btnExport">导出 theme.json</button>
+    <button class="m-btn ghost" id="btnCopyCss">复制主题 CSS</button>
+    <button class="m-btn primary" id="btnApply">一键替换 ERP</button>
+  </div>
+</header>
+<div class="cz-status"><span id="czStatus">正在检测本地一键模式…</span></div>
+<div id="czPublicBar" style="display:none;margin:10px 18px 0;padding:12px 14px;border-radius:12px;background:#fff7e6;border:1px solid #ffd591;color:#8a5300;font-size:13.5px;line-height:1.7">
+  <b>你现在打开的是公网演示版</b>（只能看效果、导出主题，不能写你电脑上的 ERP）。<br>
+  要真正替换 ERP：先双击桌面「组件库主题定制台」（或 ERP 文件夹里的 一键替换ERP.bat），它会打开本机版页面；也可以直接 <a href="http://127.0.0.1:8399/customizer.html" style="color:#0a84ff;font-weight:600">打开本机版定制台</a>。
+</div>
+
+<main class="cz-wrap">
+  <section>
+    <div class="cz-card">
+      <h2><span class="n">1</span>按钮（跟着主色、按钮高度、圆角一起变）</h2>
+      <div class="cz-lbl">通用按钮 .m-btn</div>
+      <div class="cz-row">
+        <button class="m-btn primary">主要操作</button>
+        <button class="m-btn ghost">次要操作</button>
+        <button class="m-btn plain">纯文字</button>
+        <button class="m-btn danger">删除</button>
+        <button class="m-btn primary mini">小号</button>
+      </div>
+      <div class="cz-lbl">工具栏按钮 / 表格行内按钮</div>
+      <div class="cz-row">
+        <button class="vm-cfg-btn">＋ 新增</button>
+        <button class="vm-cfg-btn editing">保存</button>
+        <button class="ys-btn-primary">同步数据</button>
+        <button class="row-edit">编辑</button>
+        <button class="row-del">删除</button>
+      </div>
+    </div>
+
+    <div class="cz-card">
+      <h2><span class="n">2</span>表单 / 下拉 / 日期</h2>
+      <div class="cz-row">
+        <div class="search-group">
+          <select class="search-sel"><option>MSKU</option><option>款号</option></select>
+          <input class="search-input" placeholder="输入关键词…">
+          <button class="search-btn">搜索</button>
+        </div>
+        <select data-pop data-placeholder="请选择颜色" class="cell-select" style="min-width:130px">
+          <option value=""></option><option value="black">黑色</option><option value="white">白色</option><option value="navy">藏青</option>
+        </select>
+        <button class="cell-date" data-value="2026-12-14">
+          <span class="cd-txt">2026-12-14</span>
+          <svg class="cal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.2" y="5" width="17.6" height="15.4" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+        </button>
+      </div>
+      <div class="cz-row" style="margin-bottom:0">
+        <input class="ys-input" style="max-width:260px" placeholder="普通输入框 .ys-input">
+        <label class="st-item"><input type="checkbox" class="ys-ck" checked><span class="st-lbl">复选框</span></label>
+      </div>
+    </div>
+
+    <div class="cz-card">
+      <h2><span class="n">3</span>表格 / 标签 / 小部件</h2>
+      <div class="cz-mini ys-table-wrap">
+        <table class="ys-table cell-selectable">
+          <thead><tr><th class="ck-th"><input type="checkbox" class="row-ck"></th><th>款号</th><th>颜色</th><th>数量</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td class="ck-td"><input type="checkbox" class="row-ck"></td><td>Y2026-014</td><td>黑色</td><td>120</td><td><span class="tag green">已生产</span></td></tr>
+            <tr><td class="ck-td"><input type="checkbox" class="row-ck"></td><td>Y2026-015</td><td>藏青</td><td>80</td><td><span class="tag amber">待确认</span></td></tr>
+            <tr><td class="ck-td"><input type="checkbox" class="row-ck"></td><td>Y2026-016</td><td>白色</td><td>0</td><td><span class="tag red">已取消</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cz-row" style="margin-top:12px;margin-bottom:0">
+        <div class="tagrow"><span class="tag">草稿</span><span class="tag blue">进行中</span><span class="tag green">已完成</span><span class="tag red">已取消</span><span class="tag amber">待确认</span></div>
+        <span class="chip is-on">仅看未发货</span><span class="chip">隐藏已归档</span>
+        <span class="avatar">悦</span><span class="mute">李工 · 产品部 · 主管</span>
+      </div>
+      <div class="fm-err" style="margin-top:8px">这个 SKU 已存在，请换一个</div>
+    </div>
+
+    <div class="cz-card">
+      <h2><span class="n">4</span>弹窗 / 提示 / 侧边栏</h2>
+      <div class="cz-row">
+        <button class="m-btn primary" id="btnOpenModal">打开标准弹窗</button>
+        <button class="m-btn ghost" id="btnToast">显示浮动提示</button>
+        <button class="m-btn ghost" id="btnConfirm">确认框</button>
+      </div>
+      <div class="cz-sidebox">
+        <aside class="ys-side" style="width:196px">
+          <div class="ys-brand"><span class="ys-brand-mark">悦</span><span class="ys-brand-name">悦尚 ERP</span></div>
+          <nav class="ys-nav">
+            <a class="ys-nav-item on" href="javascript:void 0"><span class="ys-nav-ic">▦</span><span class="ys-nav-t">工作台</span></a>
+            <a class="ys-nav-item" href="javascript:void 0"><span class="ys-nav-ic">◉</span><span class="ys-nav-t">产品命名</span></a>
+            <a class="ys-nav-item" href="javascript:void 0"><span class="ys-nav-ic">▤</span><span class="ys-nav-t">补货计划</span></a>
+          </nav>
+          <div class="ys-nav-foot">v1.3.2</div>
+        </aside>
+        <div style="flex:1;min-width:200px">
+          <pre class="cz-code">&lt;link rel="stylesheet" href="yueshang-ui.css"&gt;
+&lt;link rel="stylesheet" href="yueshang-theme.css"&gt;
+&lt;!-- 改完主题后，两行都要带上 --&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cz-right">
+    <h2>主题设置</h2>
+    <p class="tip">所有调整实时预览；改完点右上角<b>「一键替换 ERP」</b>（或导出 theme.json 后用命令行工具同步）。</p>
+    <div class="cz-presets" id="czPresets"></div>
+    <div id="czControls"></div>
+  </aside>
+</main>
+
+<div class="batch-modal-bg" id="czModal">
+  <div class="batch-modal">
+    <div class="batch-modal-hd"><span>修改交期</span><button class="batch-btn" id="czModalClose">✕</button></div>
+    <div class="batch-modal-bd">
+      <label class="ys-label">新的交期</label>
+      <input class="ys-input" value="2026-12-20">
+      <label class="ys-label">备注</label>
+      <input class="ys-input" placeholder="选填">
+    </div>
+    <div class="batch-modal-ft">
+      <button class="m-btn plain" id="czModalCancel">取消</button>
+      <button class="m-btn primary" id="czModalOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="./yueshang-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 默认令牌（与 yueshang-ui.css :root 一致） ---------- */
+  var DEFAULTS = {
+    '--acc': '#0a84ff', '--acc-deep': '#0064d6', '--acc-soft': '#e9f3ff',
+    '--bg': '#f5f6f8', '--bg-2': '#eef0f4', '--card': '#ffffff',
+    '--line': '#e7eaf0', '--line-soft': '#f0f2f6',
+    '--txt': '#1d2129', '--txt2': '#6b7484', '--txt3': '#9aa3b2',
+    '--row-hl': '#fff8e1', '--row-sel': '#f2f6fd', '--row-sel-hover': '#e6eefb',
+    '--green': '#30d158', '--green-soft': '#e7f8ee',
+    '--red': '#ff453a', '--red-soft': '#ffecea',
+    '--orange': '#ff9f0a', '--orange-soft': '#fff3e0',
+    '--purple': '#5e5ce6',
+    '--amber': '#b26a00', '--amber-soft': '#fff3d6', '--amber-line': '#ffd88a',
+    '--gray': '#8a94a6', '--gray-bg': '#f0f2f6',
+    '--r-lg': '18px', '--r-md': '13px',
+    '--ys-btn-h': '32px', '--ys-btn-r': '9px', '--ys-tool-h': '30px',
+    '--font': '-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif'
+  };
+
+  var FONTS = [
+    ['系统默认（苹果风）', '-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif'],
+    ['微软雅黑', '"Microsoft YaHei","PingFang SC",sans-serif'],
+    ['苹方 / 思源黑体', '"PingFang SC","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif'],
+    ['圆润字体', '"SF Pro Rounded","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif'],
+    ['衬线字体', 'Georgia,"Songti SC","SimSun",serif']
+  ];
+
+  var PRESETS = [
+    ['默认·苹果蓝', '#0a84ff'],
+    ['翡翠绿', '#10b981'],
+    ['珊瑚橙', '#ff6b35'],
+    ['紫罗兰', '#6d5ce6'],
+    ['玫瑰红', '#e5484d'],
+    ['石墨灰', '#4b5563']
+  ];
+
+  /* 控件定义：key / 标签 / 类型 / 附加 */
+  var GROUPS = [
+    { title: '主色', items: [
+      { key: '--acc', label: '主色（自动派生深/浅）', type: 'color', derive: 'accent' }
+    ]},
+    { title: '背景与表面', items: [
+      { key: '--bg', label: '页面底色', type: 'color' },
+      { key: '--bg-2', label: '次级底色', type: 'color' },
+      { key: '--card', label: '卡片', type: 'color' },
+      { key: '--line', label: '边线', type: 'color' },
+      { key: '--line-soft', label: '浅边线', type: 'color' }
+    ]},
+    { title: '文字', items: [
+      { key: '--txt', label: '正文', type: 'color' },
+      { key: '--txt2', label: '次要文字', type: 'color' },
+      { key: '--txt3', label: '弱化文字', type: 'color' }
+    ]},
+    { title: '状态色', items: [
+      { key: '--green', label: '成功绿', type: 'color', derive: 'soft' },
+      { key: '--red', label: '危险红', type: 'color', derive: 'soft' },
+      { key: '--orange', label: '警告橙', type: 'color', derive: 'soft' },
+      { key: '--amber', label: '琥珀（待确认）', type: 'color', derive: 'soft' },
+      { key: '--purple', label: '紫色', type: 'color' }
+    ]},
+    { title: '表格高亮', items: [
+      { key: '--row-hl', label: '行悬停 / 常亮', type: 'color' },
+      { key: '--row-sel', label: '选中单元格', type: 'color' },
+      { key: '--row-sel-hover', label: '选中格悬停', type: 'color' }
+    ]},
+    { title: '圆角与控件尺寸', items: [
+      { key: '--r-lg', label: '大圆角（卡片/弹窗）', type: 'range', min: 8, max: 28 },
+      { key: '--r-md', label: '中圆角（输入框）', type: 'range', min: 6, max: 22 },
+      { key: '--ys-btn-h', label: '通用按钮高度', type: 'range', min: 26, max: 44 },
+      { key: '--ys-tool-h', label: '工具栏按钮高度', type: 'range', min: 26, max: 42 },
+      { key: '--ys-btn-r', label: '按钮圆角', type: 'range', min: 4, max: 18 }
+    ]},
+    { title: '字体', items: [
+      { key: '--font', label: '界面字体', type: 'select', options: FONTS }
+    ]}
+  ];
+
+  /* ---------- 颜色工具 ---------- */
+  function clamp(v){ return Math.max(0, Math.min(255, Math.round(v))); }
+  function parseHex(h){
+    h = String(h || '').trim();
+    if (/^#[0-9a-f]{3}$/i.test(h)) h = '#' + h[1]+h[1]+h[2]+h[2]+h[3]+h[3];
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h);
+    if (!m) return [10,132,255];
+    return [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16)];
+  }
+  function toHex(rgb){
+    return '#' + rgb.map(function(x){ var s = clamp(x).toString(16); return s.length < 2 ? '0'+s : s; }).join('');
+  }
+  function mix(hex, target, ratio){
+    var a = parseHex(hex), b = parseHex(target);
+    return toHex([a[0]+(b[0]-a[0])*ratio, a[1]+(b[1]-a[1])*ratio, a[2]+(b[2]-a[2])*ratio]);
+  }
+  function darken(hex, ratio){ return mix(hex, '#000000', ratio); }
+  function lighten(hex, ratio){ return mix(hex, '#ffffff', ratio); }
+  function isHex(v){ return /^#[0-9a-f]{6}$/i.test(String(v||'').trim()); }
+
+  /* ---------- 状态 ---------- */
+  var state = { version: 1, name: '默认·苹果蓝', updated: '', tokens: {} };
+  var LS_KEY = 'ys_ui_theme_v1';
+
+  function resetTokens(){ state.tokens = JSON.parse(JSON.stringify(DEFAULTS)); }
+  resetTokens();
+
+  function loadSaved(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      var obj = JSON.parse(raw);
+      if (obj && obj.tokens) {
+        for (var k in DEFAULTS) { if (obj.tokens[k] != null) state.tokens[k] = String(obj.tokens[k]); }
+        if (obj.name) state.name = obj.name;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function saveLocal(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function deriveTokens(key, val){
+    if (key === '--acc' && isHex(val)) {
+      state.tokens['--acc-deep'] = darken(val, 0.22);
+      state.tokens['--acc-soft'] = lighten(val, 0.9);
+    }
+    var softMap = { '--green': '--green-soft', '--red': '--red-soft', '--orange': '--orange-soft', '--amber': '--amber-soft' };
+    if (softMap[key] && isHex(val)) state.tokens[softMap[key]] = lighten(val, 0.88);
+  }
+
+  /* ---------- 生成 CSS ---------- */
+  function themeToCss(t){
+    var lines = [':root{'];
+    for (var k in t.tokens) lines.push('  ' + k + ': ' + t.tokens[k] + ';');
+    lines.push('}');
+    return lines.join('\n');
+  }
+  function applyLive(){
+    var css = themeToCss(state);
+    document.getElementById('czTheme').textContent = css;
+  }
+
+  /* ---------- 渲染控件 ---------- */
+  function buildControls(){
+    var box = document.getElementById('czControls');
+    box.innerHTML = '';
+    GROUPS.forEach(function (g) {
+      var sec = document.createElement('div');
+      sec.className = 'cz-group';
+      var h = document.createElement('h3');
+      h.textContent = g.title;
+      sec.appendChild(h);
+      g.items.forEach(function (it) {
+        var row = document.createElement('div');
+        row.className = 'cz-item';
+        var lab = document.createElement('label');
+        lab.textContent = it.label;
+        row.appendChild(lab);
+
+        if (it.type === 'color') {
+          var picker = document.createElement('input');
+          picker.type = 'color';
+          picker.value = isHex(state.tokens[it.key]) ? state.tokens[it.key] : '#000000';
+          var txt = document.createElement('input');
+          txt.type = 'text';
+          txt.value = state.tokens[it.key] || '';
+          picker.addEventListener('input', function () {
+            txt.value = picker.value;
+            setToken(it, picker.value);
+          });
+          txt.addEventListener('change', function () {
+            var v = txt.value.trim();
+            if (!isHex(v)) { txt.value = state.tokens[it.key]; return; }
+            picker.value = v;
+            setToken(it, v);
+          });
+          row.appendChild(picker);
+          row.appendChild(txt);
+          it._picker = picker; it._text = txt;
+        } else if (it.type === 'range') {
+          var range = document.createElement('input');
+          range.type = 'range';
+          range.min = it.min; range.max = it.max;
+          range.value = parseInt(state.tokens[it.key], 10) || it.min;
+          var val = document.createElement('span');
+          val.className = 'val';
+          val.textContent = range.value + 'px';
+          range.addEventListener('input', function () {
+            val.textContent = range.value + 'px';
+            setToken(it, range.value + 'px');
+          });
+          row.appendChild(range);
+          row.appendChild(val);
+          it._range = range; it._val = val;
+        } else if (it.type === 'select') {
+          var sel = document.createElement('select');
+          it.options.forEach(function (o) {
+            var op = document.createElement('option');
+            op.value = o[1]; op.textContent = o[0];
+            sel.appendChild(op);
+          });
+          sel.value = state.tokens[it.key] || it.options[0][1];
+          sel.addEventListener('change', function () { setToken(it, sel.value); });
+          row.appendChild(sel);
+          it._select = sel;
+        }
+        sec.appendChild(row);
+      });
+      box.appendChild(sec);
+    });
+  }
+
+  function setToken(it, value){
+    state.tokens[it.key] = value;
+    deriveTokens(it.key, value);
+    applyLive();
+    saveLocal();
+    // 同步派生后的输入框
+    syncInputs();
+  }
+
+  function syncInputs(){
+    GROUPS.forEach(function (g) {
+      g.items.forEach(function (it) {
+        var v = state.tokens[it.key];
+        if (it.type === 'color') {
+          if (it._picker && isHex(v)) it._picker.value = v;
+          if (it._text) it._text.value = v;
+        } else if (it.type === 'range') {
+          var n = parseInt(v, 10);
+          if (it._range && !isNaN(n)) { it._range.value = n; it._val.textContent = n + 'px'; }
+        } else if (it.type === 'select' && it._select) {
+          it._select.value = v;
+        }
+      });
+    });
+  }
+
+  function buildPresets(){
+    var box = document.getElementById('czPresets');
+    box.innerHTML = '';
+    PRESETS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cz-preset' + (state.tokens['--acc'] === p[1] ? ' on' : '');
+      b.innerHTML = '<i style="background:' + p[1] + '"></i>' + p[0];
+      b.addEventListener('click', function () {
+        state.tokens['--acc'] = p[1];
+        state.name = p[0];
+        deriveTokens('--acc', p[1]);
+        applyLive();
+        saveLocal();
+        syncInputs();
+        buildPresets();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- 导出 / 复制 ---------- */
+  function downloadJson(){
+    state.updated = new Date().toISOString().slice(0, 19);
+    var blob = new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'theme.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function copyCss(){
+    var css = themeToCss(state);
+    function done(){ if (window.YS && YS.toast) YS.toast('主题 CSS 已复制'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(css).then(done, function(){ fallbackCopy(css, done); });
+    } else fallbackCopy(css, done);
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove(); done();
+  }
+
+  /* ---------- 一键替换 ERP（本地服务 8399） ---------- */
+  var LOCAL_TOOL = 'http://127.0.0.1:8399/customizer.html';
+  function isLocalTool(){ return location.port === '8399'; }
+  function isHttps(){ return location.protocol === 'https:'; }
+  function apiBase(){
+    if (isLocalTool()) return '';
+    return 'http://127.0.0.1:8399';
+  }
+  function openLocalTool(){
+    setStatus('正在打开本机版定制台（能真正写入 ERP 的那一页）…若没反应，请先双击组件库文件夹里的 一键替换ERP.bat', 'warn');
+    var w = window.open(LOCAL_TOOL, '_blank');
+    if (!w) location.href = LOCAL_TOOL;
+  }
+  function setStatus(text, cls){
+    var el = document.getElementById('czStatus');
+    el.textContent = text;
+    el.className = cls || '';
+  }
+  function markPublicUI(){
+    var bar = document.getElementById('czPublicBar');
+    if (bar) bar.style.display = 'block';
+    var b = document.getElementById('btnApply');
+    if (b) { b.textContent = '打开本机版写 ERP'; b.title = '公网页面无法访问本机服务，点击会用本机版打开'; }
+  }
+  function checkServer(){
+    if (isHttps() && !isLocalTool()) {
+      markPublicUI();
+      setStatus('这是公网演示版（只能看效果、导出主题）。要真正写入 ERP，点「一键替换 ERP」会自动打开本机版定制台。', 'warn');
+      window.__YS_API_OK = false;
+      return;
+    }
+    var base = apiBase();
+    var url = (base || '') + '/api/state';
+    var timer = setTimeout(function () { setStatus('静态演示站：可导出 theme.json；要一键写入 ERP，请在电脑上双击 一键替换ERP.bat', 'warn'); }, 1800);
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
+      clearTimeout(timer);
+      var erpOk = d && d.erp_found ? '已找到 ERP 正式版' : '未找到 ERP 路径（可在工具里改）';
+      setStatus('本地一键模式已连接：' + erpOk + '。改完点「一键替换 ERP」即可写入并自动备份。', 'ok');
+      window.__YS_API_OK = true;
+    }).catch(function () {
+      clearTimeout(timer);
+      setStatus('静态演示站：可导出 theme.json / 复制 CSS；要一键写入 ERP，请在电脑上双击 一键替换ERP.bat', 'warn');
+      window.__YS_API_OK = false;
+    });
+  }
+  function applyToErp(){
+    if (isHttps() && !isLocalTool()) { openLocalTool(); return; }
+    var base = apiBase();
+    var btn = document.getElementById('btnApply');
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = '正在写入 ERP…';
+    state.updated = new Date().toISOString().slice(0, 19);
+    fetch((base || '') + '/api/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ theme: state })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
+      btn.disabled = false; btn.textContent = old;
+      if (res.ok && res.j && res.j.ok) {
+        setStatus('已替换 ERP 组件库：' + (res.j.files || []).length + ' 个文件，备份在 ' + (res.j.backup || '') + (res.j.http_checked ? '（线上核验通过）' : ''), 'ok');
+        if (window.YS && YS.toast) YS.toast('已替换 ERP 组件库');
+      } else {
+        var msg = (res.j && res.j.error) || '写入失败';
+        setStatus('写入失败：' + msg, 'warn');
+        if (window.YS && YS.toast) YS.toast('写入失败：' + msg);
+      }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = old;
+      setStatus('没连上本地写入服务。请先双击组件库文件夹里的「一键替换ERP.bat」，再点一次。', 'warn');
+      if (window.YS && window.YS.toast) YS.toast('请先双击 一键替换ERP.bat 启动本地服务');
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    // 先读 theme.json（服务端已保存的主题），再用本地草稿覆盖
+    function start() {
+      buildControls();
+      buildPresets();
+      applyLive();
+      checkServer();
+    }
+    if (location.protocol === 'file:' || !window.fetch) {
+      loadSaved(); start(); return;
+    }
+    fetch('./theme.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+      if (t && t.tokens) {
+        for (var k in DEFAULTS) { if (t.tokens[k] != null) state.tokens[k] = String(t.tokens[k]); }
+        if (t.name) state.name = t.name;
+      }
+      loadSaved();
+      start();
+    }).catch(function () { loadSaved(); start(); });
+  }
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    resetTokens(); state.name = '默认·苹果蓝';
+    applyLive(); saveLocal(); syncInputs(); buildPresets();
+    if (window.YS && YS.toast) YS.toast('已恢复默认主题（记得点「一键替换 ERP」）');
+  });
+  document.getElementById('btnExport').addEventListener('click', downloadJson);
+  document.getElementById('btnCopyCss').addEventListener('click', copyCss);
+  document.getElementById('btnApply').addEventListener('click', applyToErp);
+
+  // 预览弹窗 / 提示
+  var modal = document.getElementById('czModal');
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('btnOpenModal').addEventListener('click', function () { modal.classList.add('show'); });
+  document.getElementById('czModalClose').addEventListener('click', closeModal);
+  document.getElementById('czModalCancel').addEventListener('click', closeModal);
+  document.getElementById('czModalOk').addEventListener('click', function () { closeModal(); YS.toast('已保存'); });
+  document.getElementById('btnToast').addEventListener('click', function () { YS.toast('已保存，主题预览正常'); });
+  document.getElementById('btnConfirm').addEventListener('click', function () {
+    YS.confirm('确定要应用这个主题吗？', function () { YS.toast('已确认'); }, { okText: '确定' });
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

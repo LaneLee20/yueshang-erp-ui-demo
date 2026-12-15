@@ -1,0 +1,361 @@
+<!-- 悦尚 ERP 图标雪碧图 (yueshang-erp-ui) · 由 amazon-cockpit/app/templates/icons.html 抽取，勿手改 · 用法: <svg class="ys-ic"><use href="#i-sku"></use></svg> -->
+<!-- 彩色扁平圆角方块图标（手机设置风：渐变彩底 + 白色简洁图形）+ 少量单色小图标 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <linearGradient id="g-sku" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5aa8ff"/><stop offset="1" stop-color="#2f6bff"/>
+  </linearGradient>
+  <linearGradient id="g-hot" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ff4d3a"/>
+  </linearGradient>
+  <linearGradient id="g-price" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5ce07a"/><stop offset="1" stop-color="#22b94a"/>
+  </linearGradient>
+  <linearGradient id="g-profit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9d8bff"/><stop offset="1" stop-color="#6a5cff"/>
+  </linearGradient>
+  <linearGradient id="g-replenish" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcb52"/><stop offset="1" stop-color="#ff8a00"/>
+  </linearGradient>
+  <linearGradient id="g-home" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#54bdff"/><stop offset="1" stop-color="#1a7dff"/>
+  </linearGradient>
+  <linearGradient id="g-import" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7480ff"/><stop offset="1" stop-color="#3d4bd6"/>
+  </linearGradient>
+  <linearGradient id="g-settings" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a3adbd"/><stop offset="1" stop-color="#6b7484"/>
+  </linearGradient>
+  <linearGradient id="g-logic" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3ee6c4"/><stop offset="1" stop-color="#00b894"/>
+  </linearGradient>
+  
+  <linearGradient id="g-ai" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#5b46e0"/>
+  </linearGradient>
+  
+<linearGradient id="g-bell" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#f57c00"/>
+</linearGradient>
+
+<linearGradient id="g-hist" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4dd0e1"/><stop offset="1" stop-color="#4dd0e1"/>
+</linearGradient>
+  <linearGradient id="g-review" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffc24d"/><stop offset="1" stop-color="#f59e0b"/>
+  </linearGradient>
+  <linearGradient id="g-users" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7c6bff"/><stop offset="1" stop-color="#4a3fd8"/>
+  </linearGradient>
+  <linearGradient id="g-variants" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff7d9c"/><stop offset="1" stop-color="#e63c5c"/>
+  </linearGradient>
+  <linearGradient id="g-colors" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff6fab"/><stop offset="1" stop-color="#ff8a3e"/>
+  </linearGradient>
+  <linearGradient id="g-factory" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#e05c2a"/>
+  </linearGradient>
+  <linearGradient id="g-dev" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a4e05f"/><stop offset="1" stop-color="#4fae1f"/>
+  </linearGradient>
+  <linearGradient id="g-supplier" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#59d0ff"/><stop offset="1" stop-color="#1586c9"/>
+  </linearGradient>
+  <!-- 销售补充（2026-10-28 用户令 m01846 / m02179：原用单色 i-batch 与同排彩色图标不搭，重画） -->
+  <linearGradient id="g-backfill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#6338e0"/>
+  </linearGradient>
+  <!-- 广告（2026-11-06 用户令 m00578：侧边栏新增「广告」分组，画一个喇叭） -->
+  <linearGradient id="g-ad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff8fb8"/><stop offset="1" stop-color="#e0397c"/>
+  </linearGradient>
+  
+  <linearGradient id="g-order" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7c83ff"/><stop offset="1" stop-color="#4b52d6"/>
+  </linearGradient>
+  <linearGradient id="g-return" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#e03131"/>
+  </linearGradient>
+  <linearGradient id="g-word" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#34d8c4"/><stop offset="1" stop-color="#0d9488"/>
+  </linearGradient>
+  <linearGradient id="g-asin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbc23a"/><stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  
+  <linearGradient id="g-ops" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#a21caf"/>
+  </linearGradient>
+  
+  <linearGradient id="g-fin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f9d58"/>
+  </linearGradient>
+</defs>
+
+<symbol id="i-sku" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-sku)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.3 8.9 12 6.1l-5.3 2.8v6.2L12 17.9l5.3-2.8z"/>
+    <path d="M6.7 8.9 12 11.7l5.3-2.8M12 11.7v6.2"/>
+  </g>
+</symbol>
+<symbol id="i-bell" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-bell)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.1 15.2V11a3.9 3.9 0 0 1 7.8 0v4.2l1.2 1.5H6.9z"/>
+    <path d="M10.7 18.4a1.4 1.4 0 0 0 2.6 0"/>
+  </g>
+</symbol>
+<symbol id="i-hist" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-hist)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.6 7.6a7 7 0 1 0 3.1-2.3"/>
+    <path d="M6.1 4.1v3.9H10"/>
+    <circle cx="12" cy="12" r="1.8" fill="#fff" stroke="none"/>
+  </g>
+</symbol>
+<symbol id="i-hot" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-hot)"/>
+  <path d="M12.1 5.9c.3 2.3 3.4 3.7 3.4 6.6a3.5 3.5 0 0 1-7 0c0-1.5.7-2.6 1.5-3.4 0 1.1.4 1.9 1.2 2.2-.5-2 0-4.1.9-5.4z" fill="#fff"/>
+</symbol>
+<symbol id="i-price" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-price)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5.4"/>
+    <path d="M10.1 9.5 12 11.9l1.9-2.4M12 11.9V15M10.2 13.2h3.6"/>
+  </g>
+</symbol>
+<symbol id="i-profit" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-profit)"/>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+    <path d="M8 15.8v-3M12 15.8V8.6M16 15.8v-4.8"/>
+  </g>
+  <path d="M7 18h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-replenish" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-replenish)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.6 8.8h6.2v6.4H5.6z"/>
+    <path d="M11.8 11.2h2.6l2.1 2.1v1.9h-4.7"/>
+    <circle cx="8.3" cy="17.2" r="1.3"/>
+    <circle cx="15.3" cy="17.2" r="1.3"/>
+  </g>
+</symbol>
+<symbol id="i-home" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-home)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.8 12.1 12 7.4l5.2 4.7"/>
+    <path d="M8.4 11.2V16.9h2.5v-2.9h2.2v2.9h2.5V11.2"/>
+  </g>
+</symbol>
+<symbol id="i-import" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-import)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6.8v6.7M9.3 10.8 12 13.5l2.7-2.7"/>
+    <path d="M6.8 16.8h10.4"/>
+  </g>
+</symbol>
+<symbol id="i-settings" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-settings)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round">
+    <path d="M6.4 9.4h2.5M12.7 9.4h4.9M6.4 14.6h5.3M15.3 14.6h2.3"/>
+    <circle cx="10.7" cy="9.4" r="1.8"/>
+    <circle cx="13.4" cy="14.6" r="1.8"/>
+  </g>
+</symbol>
+
+<symbol id="i-logic" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-logic)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 8.2 12 12M16 8.2 12 12M12 12v4.5"/>
+    <circle cx="8" cy="6.6" r="1.9"/>
+    <circle cx="16" cy="6.6" r="1.9"/>
+    <circle cx="12" cy="17.8" r="1.9"/>
+  </g>
+</symbol>
+
+<symbol id="i-ai" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-ai)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.4v3.1M12 16.5v3.1M4.4 12h3.1M16.5 12h3.1M6.6 6.6l2.2 2.2M15.2 15.2l2.2 2.2M17.4 6.6l-2.2 2.2M8.8 15.2l-2.2 2.2"/>
+    <circle cx="12" cy="12" r="2.6"/>
+  </g>
+</symbol>
+  <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#56d4f5"/><stop offset="1" stop-color="#199be0"/>
+  </linearGradient>
+  <linearGradient id="g-stock" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#43e0a0"/><stop offset="1" stop-color="#0fae72"/>
+  </linearGradient>
+  <symbol id="i-stock" viewBox="0 0 24 24">
+    <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-stock)"/>
+    <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8.2 12 4.5l8 3.7v7.6l-8 3.7-8-3.7z"/>
+      <path d="M4 8.2 12 12l8-3.8M12 12v7.5"/>
+      <path d="M8 6.3v7.4M16 6.3v7.4" opacity=".85"/>
+    </g>
+  </symbol>
+<symbol id="i-base" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-base)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="12" cy="7.2" rx="6.2" ry="2.6"/>
+    <path d="M5.8 7.2v9.6c0 1.4 2.8 2.6 6.2 2.6s6.2-1.2 6.2-2.6V7.2"/>
+    <path d="M5.8 12c0 1.4 2.8 2.6 6.2 2.6s6.2-1.2 6.2-2.6"/>
+  </g>
+</symbol>
+<symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.5v8"/>
+  <path d="M7 6.5a8 8 0 1 0 10 0"/>
+</symbol>
+<symbol id="i-chevL" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m14.5 6-5.5 6 5.5 6"/>
+</symbol>
+<symbol id="i-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="8" r="3.6"/>
+  <path d="M4.9 20c.8-3.9 3.6-6 7.1-6s6.3 2.1 7.1 6"/>
+</symbol>
+<symbol id="i-users" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-users)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8.6" cy="8.8" r="2.6"/>
+    <path d="M3.6 18.6c.5-2.7 2.6-4.2 5-4.2s4.5 1.5 5 4.2"/>
+    <circle cx="16.6" cy="9.6" r="2.1"/>
+    <path d="M15.2 13.9c2.3-.3 4.6.9 5.2 3.4"/>
+  </g>
+</symbol>
+<symbol id="i-review" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-review)"/>
+  <path d="M12 5.6l1.9 3.9 4.3.6-3.1 3 .7 4.2L12 15.3l-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#fff"/>
+</symbol>
+<symbol id="i-factory" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-factory)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 18V9.8l5 3V9.8l5 3V6.8h5V18z"/>
+    <path d="M8 18v-2.6M12 18v-2.6M16 18v-2.6" opacity=".85"/>
+  </g>
+</symbol>
+<symbol id="i-dev" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-dev)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.3 4.5h5.4M11 4.8v5.3l-4.4 7.7a2.4 2.4 0 0 0 2.1 3.6h6.6a2.4 2.4 0 0 0 2.1-3.6L13 10.1V4.8"/>
+    <path d="M8.6 14.5h6.8" opacity=".85"/>
+  </g>
+</symbol>
+<symbol id="i-pin" viewBox="0 0 24 24">
+  <circle cx="12" cy="5.6" r="3.4" fill="currentColor"/>
+  <path d="M12 9v10.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M9.8 9.8h4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="18" rx="4"/>
+  <path d="M16 2v4M8 2v4M3 10h18"/>
+</symbol>
+<symbol id="i-batch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 6h16M4 12h16M4 18h16"/>
+</symbol>
+<!-- 销售补充（彩色扁平方块：底＋一张表＋向上补两格的箭头） -->
+<symbol id="i-backfill" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-backfill)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.6" y="12.4" width="14.8" height="7.4" rx="1.6"/>
+    <path d="M4.6 15.2h14.8" opacity=".7"/>
+    <path d="M8.4 17.9h2.2M13.4 17.9h2.2" opacity=".9"/>
+    <path d="M12 4.4v6.4M9.4 8.2 12 10.8l2.6-2.6"/>
+  </g>
+</symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 5v14M5 12h14"/>
+</symbol>
+<symbol id="i-variants" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-variants)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5.9" cy="12" r="2.3"/>
+    <circle cx="12" cy="12" r="2.3"/>
+    <circle cx="18.1" cy="12" r="2.3"/>
+    <path d="M8.2 12h1.5M14.3 12h1.5"/>
+  </g>
+</symbol>
+<symbol id="i-colors" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-colors)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.5c3.6 3.2 5.8 6 5.8 8.9a5.8 5.8 0 0 1-11.6 0c0-2.9 2.2-5.7 5.8-8.9z"/>
+    <path d="M9.4 13.2a2.7 2.7 0 0 0 2.6 2.4"/>
+  </g>
+</symbol>
+<!-- 供应商（2026-10-27 用户令：侧栏新增图标模块，工厂端下游做单用） -->
+<symbol id="i-supplier" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-supplier)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.6 8.6h16.8v10.2H3.6z"/>
+    <path d="M3.6 8.6l2.3-4.4h12.2l2.3 4.4"/>
+    <path d="M9.2 8.6c0 1.5 1.2 2.7 2.8 2.7s2.8-1.2 2.8-2.7" opacity=".9"/>
+    <path d="M9.4 14.2h5.2" opacity=".85"/>
+  </g>
+</symbol>
+<!-- 广告（2026-11-06 用户令 m00578：喇叭 = 广告投放） -->
+<symbol id="i-ad" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-ad)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 10.1h2.3v3.8H4.2z"/>
+    <path d="M6.5 10.1l6.4-3.4v10.6l-6.4-3.4"/>
+    <path d="M16.1 8.7a4.7 4.7 0 0 1 0 6.6" opacity=".95"/>
+    <path d="M18.5 6.5a8 8 0 0 1 0 11" opacity=".7"/>
+  </g>
+</symbol>
+<!-- 已完成（2026-11-06 用户新令·第三十二轮：工厂账号端「已完成」入口用） -->
+<symbol id="i-done" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-price)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.8 12.4l4 4 8.4-8.8"/>
+  </g>
+</symbol>
+<!-- 2026-12-01 用户令 m06761：数据导入 5 张卡专属图标 -->
+<symbol id="i-order" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-order)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 5.4h5.4l3.6 3.6v9.6H8z"/>
+    <path d="M13.4 5.4v3.6h3.6"/>
+    <path d="M10 11.4h5M10 13.9h5M10 16.2h3.2"/>
+  </g>
+</symbol>
+<symbol id="i-return" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-return)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.6 6.4 5.8 10.2l3.8 3.8"/>
+    <path d="M5.8 10.2h7.4a4.8 4.8 0 0 1 4.8 4.8v1.4"/>
+  </g>
+</symbol>
+<symbol id="i-word" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-word)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.4" cy="10.2" r="4.5"/>
+    <path d="m13.7 13.6 4.2 4.2"/>
+    <path d="M8.5 9.2v2.2M10.4 8.2v3.2M12.3 9.6v1.8"/>
+  </g>
+</symbol>
+<symbol id="i-asin" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-asin)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round">
+    <path d="M6.4 6.6v10.8M9 6.6v10.8M11 6.6v10.8M13.4 6.6v10.8M15.4 6.6v10.8M17.6 6.6v10.8"/>
+  </g>
+</symbol>
+
+<symbol id="i-ops" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-ops)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+    <circle cx="12" cy="12" r="5.6"/>
+    <circle cx="12" cy="12" r="1.7" fill="#fff" stroke="none"/>
+    <path d="M12 4.3v2.1M12 17.6v2.1M4.3 12h2.1M17.6 12h2.1"/>
+  </g>
+</symbol>
+<!-- 财务（2026-12-14 用户令：侧栏新增一级板块，仅管理员可见） -->
+<symbol id="i-fin" viewBox="0 0 24 24">
+  <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#g-fin)"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.3 8.6h13a2.2 2.2 0 0 1 2.2 2.2v6a2.2 2.2 0 0 1-2.2 2.2H6.5a2.2 2.2 0 0 1-2.2-2.2z"/>
+    <path d="M4.3 10.5V7.8a1.9 1.9 0 0 1 2.2-1.9l8.4 1.4"/>
+    <path d="M14.6 13.8h1.8"/>
+  </g>
+</symbol>
+</svg>

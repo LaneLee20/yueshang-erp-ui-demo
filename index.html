@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>悦尚 ERP 统一组件库 · 静态演示站</title>
+<link rel="stylesheet" href="./yueshang-ui.css">
+<link rel="stylesheet" href="./yueshang-theme.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:var(--font);color:var(--txt);-webkit-font-smoothing:antialiased}
+  .hero{max-width:1080px;margin:0 auto;padding:72px 24px 28px;text-align:center}
+  .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--purple));color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;
+    box-shadow:0 8px 24px rgba(10,132,255,.25);margin-bottom:18px}
+  .hero h1{font-size:34px;margin:0 0 10px;letter-spacing:-.5px}
+  .hero .sub{font-size:15px;color:var(--txt2);line-height:1.8;max-width:680px;margin:0 auto 26px}
+  .hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero .btns a{text-decoration:none}
+  .verline{font-size:12px;color:var(--txt3);margin-top:16px}
+  .wrap{max-width:1080px;margin:0 auto;padding:12px 24px 72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow)}
+  .feat .ic{width:36px;height:36px;border-radius:11px;background:var(--acc-soft);color:var(--acc);
+    display:inline-flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:10px;font-weight:700}
+  .feat h3{font-size:14px;margin:0 0 6px}
+  .feat p{font-size:12.5px;color:var(--txt2);line-height:1.7;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow)}
+  .step .n{display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--acc);color:#fff;
+    align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-bottom:8px}
+  .step h3{font-size:14px;margin:0 0 6px}
+  .step p{font-size:12.5px;color:var(--txt2);line-height:1.75;margin:0}
+  .step code{background:var(--bg-2);padding:1px 5px;border-radius:5px;font-size:11.5px;color:var(--txt)}
+  pre{background:#1f2430;color:#e6edf6;padding:14px 16px;border-radius:14px;font-size:12.5px;line-height:1.8;
+    overflow:auto;font-family:ui-monospace,Menlo,monospace;margin:14px 0 0}
+  .sec-title{font-size:16px;margin:36px 0 2px;letter-spacing:-.2px}
+  .sec-sub{font-size:12.5px;color:var(--txt3);margin:0}
+  .foot{text-align:center;font-size:12px;color:var(--txt3);padding:26px 16px 40px;border-top:1px solid var(--line);margin-top:30px}
+  .foot a{color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo">悦</div>
+  <h1>悦尚 ERP 统一组件库</h1>
+  <p class="sub">按钮、下拉、日期、表格、弹窗、提示、图标、侧边栏、标签栏……全站只保留一套实现。
+    以后做新页面直接从库里拿，不再重复造轮子；颜色、圆角、按钮高度也能在主题定制台里自己改，一键替换进 ERP。</p>
+  <div class="btns">
+    <a class="m-btn primary" href="./demo/index.html">看组件演示（15 节）</a>
+    <a class="m-btn ghost" href="./customizer.html">🎨 自定义主题</a>
+    <a class="m-btn plain" href="https://github.com/LaneLee20/yueshang-erp-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
+  <div class="verline">v1.3.2 · 静态演示站（无需后端，直接打开即可用）</div>
+</header>
+
+<main class="wrap">
+  <h2 class="sec-title">它能做什么</h2>
+  <p class="sec-sub">全部来自 ERP 真实在用的组件，不是设计稿。</p>
+  <div class="grid">
+    <div class="feat"><div class="ic">⌘</div><h3>全站统一</h3><p>19 章组件、37 个图标、一套设计令牌；页面只引用 <code>yueshang-ui.css</code> 一份样式，改一处全站生效。</p></div>
+    <div class="feat"><div class="ic">✎</div><h3>主题自定义</h3><p>主色、背景、文字、状态色、圆角、按钮高度、字体都能在定制台里实时预览，6 套预设一键换肤。</p></div>
+    <div class="feat"><div class="ic">⇄</div><h3>一键替换 ERP</h3><p>本地双击 <code>一键替换ERP.bat</code>，定制台里点一下「一键替换 ERP」，自动备份后写入正式版，8300 刷新即生效。</p></div>
+    <div class="feat"><div class="ic">✓</div><h3>防回潮</h3><p>自带 <code>ui-audit.py</code> 自检器，扫出页面里又自己造一套轮子的地方；同名同值的老样式可直接删。</p></div>
+  </div>
+
+  <h2 class="sec-title">怎么用</h2>
+  <p class="sec-sub">三种方式，任选其一。</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>直接看</h3><p>打开 <code>demo/index.html</code> 看每个组件长什么样、怎么用；点左侧「自定义主题」进定制台改颜色。</p></div>
+    <div class="step"><div class="n">2</div><h3>改主题并替换进 ERP</h3><p>下载仓库 → 双击 <code>一键替换ERP.bat</code> → 浏览器打开定制台 → 调好颜色 → 点「一键替换 ERP」。ERP 会自动备份，刷新页面即生效。</p></div>
+    <div class="step"><div class="n">3</div><h3>只导出主题</h3><p>在定制台点「导出 theme.json」或「复制主题 CSS」，发给 AI 或手工放进 ERP 的 <code>app/static/ui/</code> 也可以。</p></div>
+  </div>
+
+  <h2 class="sec-title">页面里怎么引用</h2>
+  <p class="sec-sub">两步：引样式 + 可选引交互脚本（已用老脚本的页面不要重复引 JS，避免双绑定）。</p>
+<pre>&lt;!-- 1. 样式（必须，放在 &lt;/head&gt; 前，覆盖老页面同名样式） --&gt;
+&lt;link rel="stylesheet" href="/static/ui/yueshang-ui.css?v={{ app_version }}"&gt;
+&lt;link rel="stylesheet" href="/static/ui/yueshang-theme.css?v={{ app_version }}"&gt;
+
+&lt;!-- 2. 交互脚本（新页面用；老页面已有自己的脚本时不要引，避免双绑定） --&gt;
+&lt;script src="/static/ui/yueshang-ui.js?v={{ app_version }}"&gt;&lt;/script&gt;</pre>
+
+  <h2 class="sec-title">目录结构</h2>
+<pre>yueshang-ui.css      组件样式（19 章 + 设计令牌）
+yueshang-theme.css   主题覆盖（定制台 / 一键替换生成，可放心改）
+theme.json           主题数据（定制台读写）
+yueshang-ui.js       交互唯一实现（YS 命名空间）
+icons.svg            37 个图标雪碧图
+customizer.html      主题定制台
+demo/index.html      组件演示（15 节）
+site/                纯静态演示站（本目录，可直接托管 GitHub Pages）
+tools/apply-to-erp.py    一键替换 ERP / 本地定制服务
+tools/build-site.py      重建静态站
+一键替换ERP.bat          双击启动定制服务并打开定制台</pre>
+</main>
+
+<footer class="foot">
+  悦尚 ERP 组件库 v1.3.2 · 内部使用 · <a href="https://github.com/LaneLee20/yueshang-erp-ui" target="_blank" rel="noopener">LaneLee20/yueshang-erp-ui</a>
+</footer>
+</body>
+</html>
