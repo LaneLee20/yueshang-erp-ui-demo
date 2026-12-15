@@ -268,3 +268,9 @@ LICENSE             内部使用许可
 ## 七、许可
 
 悦尚（深圳）内部资产，仅供悦尚 ERP 及其周边使用，不对外分发。详见 `LICENSE`。
+
+## 本仓库同时充当「无令牌兜底镜像」
+
+ERP 本地组件库丢失时，可直接从本仓库 raw 拉回五个文件（css / js / icons.svg / theme.css / theme.json），无需任何凭据：
+
+`https://raw.githubusercontent.com/LaneLee20/yueshang-erp-ui-demo/main/<文件名>`
