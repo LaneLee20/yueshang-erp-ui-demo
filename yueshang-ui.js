@@ -1,6 +1,8 @@
 /*!
  * 悦尚 ERP 统一组件库 · yueshang-ui.js
  * 版本：v1.2.0
+ * Copyright (c) 2026 LaneLee20. All rights reserved.
+ * SPDX-License-Identifier: LicenseRef-Yueshang-Internal-1.0
  * 说明：本文件是「悦尚智能 ERP」全部交互控件的唯一实现。
  *       下拉选择器(SelPop) / 日期选择器(DatePick) / 时间选择器(TimePick) /
  *       浮动提示(Toast) / 弹窗(Modal) / 行常亮(RowPick) / 分页跳页(PagerJump) /
