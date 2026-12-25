@@ -1,4 +1,4 @@
-<!-- 悦尚 ERP 图标雪碧图 (yueshang-erp-ui) · 由 amazon-cockpit/app/templates/icons.html 抽取，勿手改 · 用法: <svg class="ys-ic"><use href="#i-sku"></use></svg> · Copyright (c) 2026 LaneLee20. All rights reserved. · SPDX-License-Identifier: LicenseRef-Yueshang-Internal-1.0 -->
+<!-- 悦尚 ERP 图标雪碧图 (yueshang-erp-ui) · 由 amazon-cockpit/app/templates/icons.html 抽取，勿手改 · 用法: <svg class="ys-ic"><use href="#i-sku"></use></svg> · Copyright (c) 2026 LaneLee20. All rights reserved. · SPDX-License-Identifier: LicenseRef-LaneLee20-Proprietary -->
 <!-- 彩色扁平圆角方块图标（手机设置风：渐变彩底 + 白色简洁图形）+ 少量单色小图标 -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <defs>
